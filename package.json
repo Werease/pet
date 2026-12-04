@@ -1,0 +1,15 @@
+{
+  "name": "nevumi-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Автотесты браузерного расширения «Невуми» 2.1.0",
+  "scripts": {
+    "test:unit": "node --test --test-reporter=spec tests/unit/",
+    "test:e2e": "node tests/e2e/e2e.mjs extension results",
+    "test:bypass": "node tests/e2e/bypass-restart.mjs extension results"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

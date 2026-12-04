@@ -1,0 +1,61 @@
+✔ U-01 normalizeSite: адрес с протоколом, www, путём и регистром → домен (1.330325ms)
+✔ U-02 normalizeSite: порт и маска *. отбрасываются (0.29196ms)
+✔ U-03 normalizeSite: кириллический домен → punycode (0.185065ms)
+✔ U-04 normalizeSite: некорректный ввод → пустая строка (0.167062ms)
+✔ U-05 hostFromUrl: только http/https, без www, нижний регистр (0.150591ms)
+✔ U-06 matchSite: точное совпадение и поддомены (0.110131ms)
+✔ U-07 matchSite: похожие, но чужие домены не засчитываются (0.176612ms)
+✔ U-08 activeScheduleRule: будни 15:00–18:00 (0.387588ms)
+✔ U-09 activeScheduleRule: выключенное расписание не действует (0.224486ms)
+✔ U-10 activeScheduleRule: период через полночь 22:00–07:00 (0.434968ms)
+✖ U-11 activeScheduleRule: период с равными началом и концом не должен действовать весь день (1.343065ms)
+✔ U-12 goalStreak: серия дней с выполненной целью (0.195692ms)
+✔ U-13 computeAchievements: пороговые значения (0.258546ms)
+✔ U-14 computeAchievements: попытка отвлечься лишает «Железной концентрации» (0.2383ms)
+✔ U-15 xpForLevel: 30 мин для 1-го уровня, рост на 10 мин (0.906676ms)
+✔ U-16 formatDuration и formatClock (0.197121ms)
+✔ U-17 plural: русские формы числительных (0.18316ms)
+✔ U-18 timerLeft: idle, пауза, истёкший таймер (0.112281ms)
+✔ U-19 petMoodState: приоритет состояний (0.322996ms)
+✔ U-20 escapeHtml экранирует спецсимволы (0.141814ms)
+✔ U-21 lastDays и dayKey: 7 дней по порядку, переход через месяц (0.194006ms)
+✔ U-22 sha256: известный хеш PIN-кода (11.134645ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.300418
+
+✖ failing tests:
+
+test at unit/core.test.mjs:55:1
+✖ U-11 activeScheduleRule: период с равными началом и концом не должен действовать весь день (1.343065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   days: [
+  +     3
+  +   ],
+  +   from: '15:00',
+  +   to: '15:00'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///home/claude/nv/tests/unit/core.test.mjs:57:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { days: [ 3 ], from: '15:00', to: '15:00' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

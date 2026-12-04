@@ -1,0 +1,27 @@
+--- ../src/nevumi-extension/background.js	2026-12-03 09:32:51.666360480 +0100
++++ ../fixed/background.js	2026-12-03 09:39:01.759437269 +0100
+@@ -561,7 +561,13 @@
+     return { app: 'nevumi', version: 2, exportedAt: new Date().toISOString(), settings, pet: state.pet, stats: state.stats };
+   },
+   async importData({ data }) {
+-    if (!data || data.app !== 'nevumi' || typeof data.pet !== 'object' || typeof data.stats !== 'object') {
++    const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
++    const arrStr = (v) => v === undefined || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
++    const s = data?.settings;
++    if (!data || data.app !== 'nevumi' || !isObj(data.pet) || !isObj(data.stats) ||
++        !Object.values(data.stats).every((d) => isObj(d) && Number.isFinite(d.total)) ||
++        (s !== undefined && (!isObj(s) || !arrStr(s.studySites) || !arrStr(s.distractSites) || !arrStr(s.hiddenAccessories) ||
++          (s.schedule !== undefined && !(Array.isArray(s.schedule) && s.schedule.every((r) => isObj(r) && Array.isArray(r.days))))))) {
+       return { error: 'bad-file' };
+     }
+     const state = await loadAll();
+--- ../src/nevumi-extension/shared/core.js	2026-12-03 09:32:51.667183589 +0100
++++ ../fixed/shared/core.js	2026-12-03 09:39:01.759200687 +0100
+@@ -110,6 +110,7 @@
+   for (const r of settings.schedule || []) {
+     if (!r.days?.includes(day)) continue;
+     const from = toMin(r.from), to = toMin(r.to);
++    if (from === to) continue; // пустой период не действует
+     if (from < to ? cur >= from && cur < to : cur >= from || cur < to) return r;
+   }
+   return null;
